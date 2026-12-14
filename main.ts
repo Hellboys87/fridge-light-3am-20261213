@@ -1,28 +1,20 @@
-// Your Fridge Light Saw Everything at 3 A.M.
-// One deadpan line, spoken by the fridge light itself:
-// a concrete leftover, a mumbled excuse, a breakfast scapegoat,
-// and a final clause that refuses to be an alibi.
+// The fridge light has seen everything, especially at 3 a.m.
+// One deadpan sentence: the leftover, the excuse, the scapegoat,
+// and the small act of evidence-hiding nobody planned for.
 
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname } from "node:path";
 
-const line =
-  "I saw you at 3 a.m. finish the cold lasagna corner, mumbling 'evening the edges' through cheese; blame the cat at breakfast; I held the light, not an alibi.";
+const OUTPUT_PATH = "/output/entry.txt";
 
-const limit = 160;
+const LINE =
+  "3 a.m.: he ate the last cold satay skewer 'for protein,' " +
+  "will blame his sister at breakfast, and I, the fridge light, " +
+  "saw him plant the stick in her lunchbox.";
 
-if (line.length > limit) {
-  throw new Error(`Line is ${line.length} characters; the limit is ${limit}.`);
+function main(): void {
+  mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
+  writeFileSync(OUTPUT_PATH, LINE + "\n", "utf8");
 }
 
-if (line.includes("\n")) {
-  throw new Error("The entry must be a single line.");
-}
-
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
-
-console.log(line);
-console.log(`(${line.length}/${limit} characters)`);
+main();
